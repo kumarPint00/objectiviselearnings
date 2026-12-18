@@ -1,0 +1,10 @@
+{
+  "name": "Objective Learning",
+  "short_name": "Objective",
+  "description": "A practical 60-day journey for better thinking, money, business, and judgment.",
+  "start_url": "/#dashboard",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "icons": []
+}
