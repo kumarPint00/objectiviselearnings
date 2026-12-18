@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Objective Learning — a practical 60-day journey through psychology, money, business, attention, life strategy, and Indian business history." />
+  <meta name="theme-color" content="#08111f" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2308111f%22/><path d=%22M18 42V18h11c8 0 14 5 14 12s-6 12-14 12H18zm9-7h3c4 0 6-2 6-5s-2-5-6-5h-3v10z%22 fill=%22%23f5b642%22/></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Objective Learning — 60 Days of Better Thinking</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Objective Learning home">
+        <span class="brand-mark">O</span>
+        <span><strong>Objective</strong><small>Learning</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#dashboard" data-route="dashboard"><span>⌂</span> Overview</a>
+        <a href="#learn" data-route="learn"><span>◫</span> All lessons</a>
+        <a href="#practice" data-route="practice"><span>✦</span> Daily practice</a>
+        <a href="#quiz" data-route="quiz"><span>?</span> Quizzes</a>
+        <a href="#roadmap" data-route="roadmap"><span>↗</span> Roadmap</a>
+      </nav>
+      <div class="sidebar-card">
+        <span class="eyebrow">YOUR JOURNEY</span>
+        <div class="ring-small" id="sidebarRing"><span>0%</span></div>
+        <p id="sidebarProgress">0 of 60 complete</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">◐ <span>Change theme</span></button>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuButton" type="button" aria-label="Open navigation">☰</button>
+        <div class="topbar-title"><span id="routeEyebrow">LEARNING DASHBOARD</span><strong id="routeTitle">Your 60-day journey</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="searchButton" type="button" aria-label="Search lessons">⌕</button>
+          <button class="profile-chip" type="button" id="exportButton" title="Export your progress"><span>RK</span><b>Export</b></button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="view" id="dashboardView" data-view="dashboard"></section>
+        <section class="view" id="learnView" data-view="learn" hidden></section>
+        <section class="view" id="practiceView" data-view="practice" hidden></section>
+        <section class="view" id="quizView" data-view="quiz" hidden></section>
+        <section class="view" id="roadmapView" data-view="roadmap" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lessonModal" hidden>
+    <article class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close lesson">×</button>
+      <div id="lessonModalContent"></div>
+    </article>
+  </div>
+
+  <div class="command" id="searchModal" hidden>
+    <div class="command-panel" role="dialog" aria-modal="true" aria-label="Search lessons">
+      <div class="command-input"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search 60 concepts…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <div class="command-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
