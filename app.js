@@ -245,6 +245,8 @@
   }
 
   function route() {
+    const deep = location.hash.match(/^#lesson-(\d+)$/);
+    if(deep&&lessons.some(l=>l.id===Number(deep[1]))){location.hash="#learn";setTimeout(()=>openLesson(Number(deep[1])),50);return;}
     const name = (location.hash.replace("#", "") || "dashboard").split("?")[0];
     const valid = ["dashboard","learn","practice","quiz","roadmap"].includes(name) ? name : "dashboard";
     $$("[data-view]").forEach(view => view.hidden = view.dataset.view !== valid);

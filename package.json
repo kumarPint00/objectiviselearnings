@@ -1,0 +1,7 @@
+{
+  "name": "objectiviselearnings",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/migrated-courses.test.cjs"
+  }
+}
