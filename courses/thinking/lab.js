@@ -24,7 +24,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(m.prompt);$(
 $('master').onclick=()=>{state.done=state.done.includes(m.id)?state.done.filter(id=>id!==m.id):[...state.done,m.id];save();list();$('master').textContent=state.done.includes(m.id)?'✓ Mastered — undo':'Mark mastered'};
 $('prev').onclick=()=>{if(i>0)select(models[i-1].id,true)};$('next').onclick=()=>{if(i<models.length-1)select(models[i+1].id,true)};
 }
-if(extra){$('related-links').innerHTML=extra.links.map(a=>'<li><a href="'+esc(a.url)+'">'+esc(a.term)+'</a></li>').join('');window.addEventListener('hashchange',()=>{const match=location.hash.match(/^#lesson-(\d+)$/);if(match&&models.some(m=>m.id===Number(match[1])))select(Number(match[1]),true)});}
+if(extra){$('related-links').innerHTML=extra.links.map(a=>'<li><a href="'+esc(a.url)+'">'+esc(a.term)+'</a></li>').join('');$('related-links').addEventListener('click',e=>{const a=e.target.closest('a[href^="#lesson-"]');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=Number(a.getAttribute('href').slice(8));if(models.some(m=>m.id===id)){e.preventDefault();select(id,true)}});window.addEventListener('hashchange',()=>{const match=location.hash.match(/^#lesson-(\d+)$/);if(match&&models.some(m=>m.id===Number(match[1])))select(Number(match[1]),true)});}
 $('search').addEventListener('input',list);$('lesson-list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)select(Number(b.dataset.id))});status();list();render();if(extra&&/^#lesson-\d+$/.test(location.hash)&&models.some(m=>m.id===Number(location.hash.slice(8))))requestAnimationFrame(()=>$('lesson').scrollIntoView({block:'start',behavior:'auto'}));
 })();
 
